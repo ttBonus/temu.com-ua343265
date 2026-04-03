@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Подарунковий купон 🎁</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    color: white;
+    text-align: center;
+}
+
+.container {
+    margin-top: 100px;
+}
+
+.btn {
+    margin-top: 30px;
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background: #ffcc00;
+    cursor: pointer;
+}
+
+#coupon {
+    margin-top: 20px;
+    display: none;
+}
+
+#prank {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+    color:red;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    font-size:40px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎁 Вітаємо!</h1>
+    <p>Ти виграв подарунок</p>
+    <button class="btn" onclick="getCoupon()">Отримати купон</button>
+
+    <div id="coupon">Код: FREE-1000</div>
+</div>
+
+<div id="prank">
+    <img src="friend.jpg" style="width:100%; height:100%; object-fit:cover;">
+</div>    
+</div>
+
+<!-- 🔊 ТУТ ТВІЙ ЗВУК -->
+<audio id="sound" src="sound.mp3"></audio>
+
+<!-- ⚠️ ФЕЙКОВЕ ВІКНО -->
+<div id="warningBox" style="
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%, -50%);
+background:black;
+color:red;
+padding:30px;
+border:2px solid red;
+font-size:20px;
+z-index:999;
+text-align:center;">
+⚠️ Увага!<br><br>
+Зафіксовано аномальну активність м.Львів <br>
+у секторі 49.8354930, 24.0148790.
+<br><br>
+<button onclick="closeBox()" style="padding:10px;">OK</button>
+</div>
+
+<script>
+function getCoupon() {
+    document.getElementById("coupon").style.display = "block";
+
+    setTimeout(() => {
+        document.getElementById("warningBox").style.display = "block";
+        document.getElementById("sound").play();
+    }, 2000);
+}
+
+function closeBox() {
+    document.getElementById("warningBox").style.display = "none";
+    document.getElementById("prank").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
